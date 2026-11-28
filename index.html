@@ -4258,5 +4258,30 @@ document.addEventListener('DOMContentLoaded', function() {
             searchAIJobs();
         }
     </script>
+<script>
+/* Deep links: open a tab from the URL hash, e.g. index.html#AIJobsSearch.
+   For the AI Jobs Search tab, also scroll to the search engine and focus "Skills & Roles". */
+(function () {
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id || !document.getElementById(id)) return;
+    var btn = Array.prototype.find.call(document.querySelectorAll('.tablink'), function (b) {
+      return (b.getAttribute('onclick') || '').indexOf("'" + id + "'") !== -1;
+    });
+    if (btn) btn.click();
+    var panel = document.getElementById(id);
+    var heading = panel.querySelector('h2') || panel;
+    setTimeout(function () {
+      heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (id === 'AIJobsSearch') {
+        var skills = document.getElementById('skillsSelect');
+        if (skills) skills.focus({ preventScroll: true });
+      }
+    }, 50);
+  }
+  window.addEventListener('load', openFromHash);
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>
 </body>
 </html>
